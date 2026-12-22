@@ -15,7 +15,7 @@ Contains unique features for converting PDF to other formats.
 - **Page organize:** PageRotate, PageSetSize, PageGrayscale, PageAddPageNum, PageAddText, PageAddTextHeader, PageAddTextFooter, PageAddWatermark, PageReplaceText, PageCrop, PageAddStamp
 - **Remove operation:** RemoveAnnotations, RemoveAttachments, RemoveBlankPages, RemoveBookmarks, RemoveHiddenText, RemoveImages, RemoveTables, RemoveJavaScripts, RemoveWatermarks, RemoveTextHeaders, RemoveTextFooters
 - **Page remove operation:** PageRemoveAnnotations, PageRemoveHiddenText, PageRemoveImages, PageRemoveTables, PageRemoveWatermarks, PageRemoveTextHeaders, PageRemoveTextFooters
-- **Font operation:** ReplaceFont, PageReplaceFont, EmbedFonts and UnembedFonts
+- **Font operation:** ReplaceFont, PageReplaceFont, EmbedFonts, UnembedFonts and GetFonts
 - **Others:** Get contents as plain text, Check document is linearized, Get and Merge layers on page, Redact permanently and blacks out sensitive text
 
 ### PDF converting and saving

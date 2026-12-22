@@ -1836,6 +1836,36 @@ func (document *Document) AddStamp(alternativeText string, imageData []byte, isB
 	}
 }
 
+// GetFonts returns list fonts' names from a PDF-document.
+//
+// The fonts are returned as a slice of PdfFont structs, deserialized from a JSON string.
+// Each struct includes the font's properties such as base font, name, and embedding status.
+//
+// See also: pdf_font.go
+//
+// Example:
+//
+//	fonts, err := pdf.GetFonts()
+func (document *Document) GetFonts() ([]PdfFont, error) {
+	var err *C.char
+	fonts := C.PDFDocument_GetFonts(document.pdf, &err)
+	err_str := C.GoString(err)
+	C.c_free_string(err)
+	if err_str != ERR_OK {
+		return nil, errors.New(err_str)
+	}
+	if fonts == nil {
+		return nil, errors.New("GetFonts: unexpected null result")
+	}
+	json_str := C.GoString(fonts)
+	C.c_free_string(fonts)
+	var pdfFonts []PdfFont
+	if jerr := json.Unmarshal([]byte(json_str), &pdfFonts); jerr != nil {
+		return nil, fmt.Errorf("GetFonts: failed to parse JSON: %w", jerr)
+	}
+	return pdfFonts, nil
+}
+
 // PageCount returns page count in PDF-document.
 //
 // Example:

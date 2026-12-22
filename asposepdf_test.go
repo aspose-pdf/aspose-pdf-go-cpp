@@ -1387,6 +1387,46 @@ func TestRedactText(t *testing.T) {
 	}
 }
 
+func TestGetFonts(t *testing.T) {
+	// Create a new document instance
+	doc, err := New()
+	if err != nil {
+		t.Fatalf("New(): %v", err)
+	}
+	defer doc.Close()
+
+	// Add a page and some content
+	if err := doc.PageAdd(); err != nil {
+		t.Fatalf("PageAdd(): %v", err)
+	}
+
+	if err := doc.PageAddText(1, "Test content"); err != nil {
+		t.Fatalf("PageAddText(): %v", err)
+	}
+
+	if err := doc.Save(); err != nil {
+		t.Fatalf("Save(): %v", err)
+	}
+
+	// Call GetFonts()
+	fonts, err := doc.GetFonts()
+	if err != nil {
+		t.Fatalf("GetFonts(): %v", err)
+	}
+
+	fontMap := make(map[string]PdfFont, len(fonts))
+	for i, font := range fonts {
+		fontMap[font.FontName] = font
+		t.Logf("Font[%d]: Name=%q, BaseFont=%q, Decoded=%q, Embedded=%v, Subset=%v, Accessible=%v",
+			i, font.FontName, font.BaseFont, font.DecodedFontName,
+			font.IsEmbedded, font.IsSubset, font.IsAccessible)
+	}
+
+	// Check expected fonts regardless of slice order
+	assert_eq(t, fontMap["Helvetica"].FontName, "Helvetica")
+	assert_eq(t, fontMap["OpenSansRegular"].FontName, "OpenSansRegular")
+}
+
 func TestAbout(t *testing.T) {
 	// Create a new document instance
 	doc, err := New()

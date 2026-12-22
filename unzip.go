@@ -20,9 +20,9 @@ import (
 	"strings"
 )
 
-const verLibsTag = "v1.26.11"
-const repoLibsURL = "https://raw.githubusercontent.com/aspose-pdf/aspose-pdf-go-cpp-libs/"
-const repoLibsDir = "libs/"
+const verLibsTag = "v1.26.12"
+const repoLibsURL = "https://github.com/aspose-pdf/aspose-pdf-go-cpp/releases/download/"
+const repoLibsDir = ""
 
 var fileMap = map[string]string{
 	"darwin_amd64":  "libAsposePDFforGo_darwin_amd64.dylib.bz2",
@@ -128,7 +128,7 @@ func extractBZ2(archivePath, outputPath string) error {
 }
 
 func main() {
-	fmt.Println("`go generate` stared.")
+	fmt.Println("`go generate` started.")
 
 	platform := fmt.Sprintf("%s_%s", runtime.GOOS, runtime.GOARCH)
 	archiveFileName, ok := fileMap[platform]
